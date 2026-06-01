@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Portfolio — Amaury Callens | EPHEC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:      #3A6EEA;
+  --blue-lt:   #6090FF;
+  --blue-dim:  #1A44B8;
+  --blue-pale: #8AAFF0;
+  --dark:      #06090F;
+  --dark-2:    #09101E;
+  --dark-3:    #0E1830;
+  --dark-4:    #162040;
+  --border:    rgba(58,110,234,0.15);
+  --border-h:  rgba(58,110,234,0.38);
+  --text:      #E2ECF8;
+  --text-muted:#7A9DC0;
+  --text-dim:  #3A5878;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --nav-h:     64px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--dark);color:var(--text);
+  line-height:1.7;font-size:16px;overflow-x:hidden;
+}
+::selection{background:var(--blue);color:#fff}
+h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.2}
+p{color:var(--text-muted);font-weight:300}
+a{color:var(--blue-lt);text-decoration:none;transition:color .2s}
+a:hover{color:var(--blue)}
+strong{font-weight:600}
+.container{max-width:1100px;margin:0 auto;padding:0 36px}
+section{padding:100px 0}
+.section-head{margin-bottom:56px}
+.section-label{
+  font-size:11px;font-weight:600;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--blue-lt);margin-bottom:14px;
+  display:flex;align-items:center;gap:12px;
+}
+.section-label::before{content:'';display:inline-block;width:28px;height:1px;background:var(--blue)}
+.section-title{font-size:clamp(28px,4vw,42px);color:var(--text);margin-bottom:16px}
+.section-subtitle{font-size:16px;color:var(--text-muted);max-width:620px;font-weight:300}
+
+/* PHOTOS */
+.photo-single{
+  width:100%;border-radius:var(--radius-md);overflow:hidden;
+  background:var(--dark-3);border:1px solid var(--border);margin-top:20px;
+}
+.photo-single img{width:100%;display:block;max-height:400px;object-fit:cover}
+.photo-single img.contain{object-fit:contain;background:var(--dark-3);max-height:420px}
+.photo-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.photo-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:20px}
+.photo-grid-4{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.photo-item{
+  border-radius:var(--radius-md);overflow:hidden;
+  background:var(--dark-4);border:1px solid var(--border);
+  aspect-ratio:3/2;position:relative;
+}
+.photo-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.photo-item:hover img{transform:scale(1.03)}
+.photo-ph{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:6px;
+  color:var(--text-dim);font-size:11px;text-align:center;
+  padding:8px;background:var(--dark-4);
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;
+  background:rgba(6,9,15,0.93);backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  height:100%;max-width:1100px;margin:0 auto;padding:0 36px;
+}
+.nav-logo{font-family:'Fraunces',serif;font-size:20px;color:var(--text);font-weight:600}
+.nav-logo em{color:var(--blue);font-style:normal}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:13px;font-weight:500;color:var(--text-muted);transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{
+  background:var(--blue) !important;color:#fff !important;
+  padding:8px 20px;border-radius:var(--radius-sm);font-weight:600;
+}
+.nav-cta:hover{background:var(--blue-lt) !important}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.burger span{display:block;width:22px;height:1px;background:var(--text)}
+
+/* HERO */
+#accueil{
+  min-height:100vh;display:flex;align-items:center;
+  padding-top:var(--nav-h);position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 55% 60% at 75% 35%,rgba(58,110,234,.1) 0%,transparent 70%),
+    radial-gradient(ellipse 35% 50% at 5% 90%,rgba(26,68,184,.07) 0%,transparent 60%);
+}
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(58,110,234,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(58,110,234,.04) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.hero-grid{display:grid;grid-template-columns:1fr auto;align-items:center;gap:60px;width:100%}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--border-h);border-radius:100px;
+  padding:6px 16px;margin-bottom:28px;
+  font-size:11px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--blue-pale);
+}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.hero-name{font-size:clamp(48px,7.5vw,86px);line-height:1.04;margin-bottom:10px;color:var(--text)}
+.hero-name em{color:var(--blue);font-style:italic}
+.hero-role{font-size:clamp(17px,2.2vw,22px);color:var(--text-muted);font-weight:300;margin-bottom:28px}
+.hero-desc{font-size:15px;color:var(--text-dim);max-width:500px;margin-bottom:40px;font-weight:300;line-height:1.85}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 26px;
+  border-radius:var(--radius-sm);font-size:14px;font-weight:600;
+  cursor:pointer;transition:all .2s;text-decoration:none;
+}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-lt);color:#fff;transform:translateY(-1px)}
+.btn-outline{border:1px solid var(--border-h);color:var(--text-muted);background:transparent}
+.btn-outline:hover{border-color:rgba(255,255,255,.18);color:var(--text)}
+.hero-badges{display:flex;gap:8px;margin-top:30px;flex-wrap:wrap}
+.badge{
+  background:var(--dark-3);border:1px solid var(--border);
+  padding:5px 13px;border-radius:100px;font-size:12px;
+  color:var(--text-muted);font-weight:500;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.badge::before{content:'';display:block;width:4px;height:4px;border-radius:50%;background:var(--blue);flex-shrink:0}
+.hero-photo{
+  width:280px;height:340px;border-radius:var(--radius-lg);
+  background:var(--dark-3);border:1px solid var(--border);
+  overflow:hidden;position:relative;flex-shrink:0;
+}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-photo-ph{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;
+  color:var(--text-dim);font-size:11px;text-align:center;padding:20px;
+}
+
+/* ABOUT */
+#apropos{background:var(--dark-2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.about-text p{margin-bottom:18px;font-size:15px;line-height:1.9}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.info-card{background:var(--dark-3);border:1px solid var(--border);border-radius:var(--radius-md);padding:18px 20px}
+.info-card .lbl{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);margin-bottom:5px}
+.info-card .val{font-size:14px;color:var(--text);font-weight:500}
+
+/* COMPÉTENCES */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.skill-cat{background:var(--dark-2);border:1px solid var(--border);border-radius:var(--radius-md);padding:28px}
+.skill-cat-header{display:flex;flex-direction:column;gap:4px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.skill-cat-title{font-family:'Fraunces',serif;font-size:18px;color:var(--text)}
+.skill-cat-note{font-size:11px;color:var(--text-dim);font-weight:400;font-style:italic}
+.skill-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+.skill-name{display:flex;justify-content:space-between;font-size:13px;color:var(--text-muted);margin-bottom:6px}
+.skill-bar{height:3px;background:var(--dark-4);border-radius:2px;overflow:hidden}
+.skill-fill{height:100%;background:linear-gradient(90deg,var(--blue-dim),var(--blue));border-radius:2px;transition:width 1.3s cubic-bezier(.4,0,.2,1)}
+.tag-list{display:flex;flex-wrap:wrap;gap:8px}
+.tag{
+  border:1px solid var(--border);padding:5px 12px;
+  border-radius:4px;font-size:12px;color:var(--text-muted);
+  background:var(--dark-4);font-weight:500;display:inline-block;
+  transition:border-color .2s,color .2s;
+}
+a.tag:hover{border-color:var(--border-h);color:var(--blue-pale)}
+.tag-cert{background:rgba(58,110,234,.1);border-color:var(--border-h);color:var(--blue-pale);font-weight:600}
+.tag-sec{background:rgba(58,110,234,.06);border-color:rgba(58,110,234,.2);color:var(--blue-pale);font-weight:600}
+
+/* TIMELINE */
+#experiences{background:var(--dark-2)}
+.timeline{position:relative;padding-left:2px}
+.timeline::before{content:'';position:absolute;left:22px;top:8px;bottom:8px;width:1px;background:var(--border)}
+.tl-item{display:flex;gap:36px;margin-bottom:52px}
+.tl-num{
+  width:44px;height:44px;border-radius:50%;background:var(--dark-3);
+  border:1px solid var(--border-h);display:flex;align-items:center;
+  justify-content:center;flex-shrink:0;font-size:12px;font-weight:700;
+  color:var(--blue-pale);position:relative;z-index:1;
+  font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:.05em;
+}
+.tl-num.accent{background:rgba(58,110,234,.15);border-color:var(--blue-dim)}
+.tl-body{background:var(--dark-3);border:1px solid var(--border);border-radius:var(--radius-md);padding:28px;flex:1}
+.tl-body:hover{border-color:var(--border-h);transition:border-color .2s}
+.tl-meta{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.tl-date{font-size:11px;color:var(--blue-lt);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.tl-company{font-size:13px;color:var(--text-dim)}
+.tl-company a{color:var(--text-dim)}
+.tl-company a:hover{color:var(--blue-pale)}
+.tl-title{font-family:'Fraunces',serif;font-size:20px;color:var(--text);margin-bottom:12px}
+.tl-desc{font-size:14px;color:var(--text-muted);line-height:1.85;margin-bottom:16px}
+
+/* SWOT */
+.swot-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.swot-cell{padding:40px;background:var(--dark-2)}
+.swot-s{border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.swot-w{border-bottom:1px solid var(--border)}
+.swot-o{border-right:1px solid var(--border)}
+.swot-letter{font-family:'Fraunces',serif;font-size:52px;font-weight:600;line-height:1;margin-bottom:2px;font-style:italic}
+.swot-s .swot-letter,.swot-o .swot-letter{color:rgba(58,110,234,.5)}
+.swot-w .swot-letter,.swot-t .swot-letter{color:rgba(96,144,255,.35)}
+.swot-word{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--text-dim);margin-bottom:22px}
+.swot-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.swot-list li{font-size:14px;color:var(--text-muted);line-height:1.55;padding-left:16px;position:relative}
+.swot-list li::before{content:'—';position:absolute;left:0;color:var(--text-dim);font-size:11px;top:3px}
+
+/* ACTIVITÉS */
+#activites{background:var(--dark-2)}
+.act-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.act-card{
+  background:var(--dark-3);border:1px solid var(--border);
+  border-radius:var(--radius-md);padding:28px;
+  transition:border-color .2s,transform .2s;
+}
+.act-card:hover{border-color:var(--border-h);transform:translateY(-2px)}
+.act-card.full{grid-column:1/-1}
+.act-tag{
+  display:inline-block;font-size:10px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;
+  background:rgba(58,110,234,.12);border:1px solid var(--border-h);
+  color:var(--blue-pale);padding:4px 10px;border-radius:3px;margin-bottom:14px;
+}
+.act-title{font-family:'Fraunces',serif;font-size:18px;color:var(--text);margin-bottom:4px}
+.act-date{font-size:11px;color:var(--blue-lt);font-weight:600;letter-spacing:.05em;margin-bottom:14px}
+.act-desc{font-size:14px;color:var(--text-muted);line-height:1.75}
+.domain-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.domain-pill{
+  font-size:11px;font-weight:500;background:rgba(58,110,234,.08);
+  border:1px solid rgba(58,110,234,.2);color:var(--blue-pale);
+  padding:3px 10px;border-radius:3px;
+}
+
+/* PIX */
+.pix-wrap{
+  display:flex;align-items:flex-start;gap:28px;
+  background:var(--dark-2);border:1px solid rgba(212,160,74,.3);
+  border-radius:var(--radius-md);padding:32px;margin-bottom:32px;
+}
+.pix-badge{
+  width:90px;height:90px;border-radius:50%;
+  border:2px solid rgba(212,160,74,.4);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;
+}
+.pix-badge-num{font-family:'Fraunces',serif;font-size:13px;color:#D4A04A;font-weight:600;text-align:center;line-height:1.3}
+.pix-body h3{font-size:18px;color:var(--text);margin-bottom:6px}
+.pix-body p{font-size:14px;color:var(--text-muted)}
+.pix-domains{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.pix-domain{background:var(--dark-2);border:1px solid var(--border);border-radius:var(--radius-md);padding:18px}
+.pix-domain-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
+.pix-domain-lvl{font-size:11px;color:var(--text-dim);margin-bottom:10px}
+.pix-bar{height:3px;background:var(--dark-4);border-radius:2px;overflow:hidden}
+.pix-fill{height:100%;background:linear-gradient(90deg,var(--blue-dim),var(--blue));border-radius:2px;transition:width 1.4s ease}
+
+/* PRÉVENTION */
+#prevention{background:var(--dark-2)}
+.prev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.prev-card{background:var(--dark-3);border:1px solid var(--border);border-radius:var(--radius-md);padding:24px}
+.prev-chip{
+  display:inline-flex;align-items:center;gap:5px;font-size:10px;
+  font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 10px;border-radius:3px;margin-bottom:12px;
+}
+.prev-chip.done{background:rgba(58,110,234,.12);border:1px solid var(--border-h);color:var(--blue-pale)}
+.prev-chip.sec{background:rgba(58,110,234,.06);border:1px solid rgba(58,110,234,.15);color:var(--blue-pale)}
+.prev-card-title{font-family:'Fraunces',serif;font-size:16px;color:var(--text);margin-bottom:8px}
+.prev-card-desc{font-size:13px;color:var(--text-muted);line-height:1.65}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.contact-items{display:flex;flex-direction:column;gap:22px}
+.contact-item{display:flex;align-items:flex-start;gap:20px}
+.contact-line{width:28px;height:1px;background:var(--blue);margin-top:10px;flex-shrink:0}
+.contact-lbl{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px}
+.contact-val{font-size:15px;color:var(--text);font-weight:400}
+.contact-val a{color:var(--text);transition:color .2s}
+.contact-val a:hover{color:var(--blue-lt)}
+.contact-quote-box{
+  background:var(--dark-2);border:1px solid var(--border);
+  border-left:2px solid var(--blue);
+  border-radius:0 var(--radius-lg) var(--radius-lg) 0;padding:40px;
+}
+.contact-quote-box blockquote{
+  font-family:'Fraunces',serif;font-size:28px;font-style:italic;
+  color:var(--text);line-height:1.35;margin-bottom:18px;font-weight:300;
+}
+.contact-quote-box cite{font-size:12px;color:var(--text-dim);font-style:normal;letter-spacing:.04em}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:28px 0;text-align:center}
+footer p{font-size:12px;color:var(--text-dim)}
+footer strong{color:var(--blue-pale)}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* RESPONSIVE */
+@media(max-width:800px){
+  .container{padding:0 20px}
+  section{padding:72px 0}
+  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .hero-photo{display:none}
+  .info-grid{grid-template-columns:1fr}
+  .swot-grid{grid-template-columns:1fr}
+  .swot-s,.swot-w,.swot-o{border-right:none;border-bottom:1px solid var(--border)}
+  .act-grid{grid-template-columns:1fr}
+  .act-card.full{grid-column:auto}
+  .photo-grid-2,.photo-grid-3,.photo-grid-4{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .burger{display:flex}
+  .nav-links.open{
+    display:flex;flex-direction:column;position:fixed;
+    top:var(--nav-h);left:0;right:0;
+    background:var(--dark-2);padding:24px;gap:20px;
+    border-bottom:1px solid var(--border);z-index:99;
+  }
+  .pix-wrap{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">A<em>.</em>C</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#experiences">Expériences</a></li>
+      <li><a href="#swot">SWOT</a></li>
+      <li><a href="#activites">Activités</a></li>
+      <li><a href="#pix">PIX</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+    <div class="burger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+
+<!-- HERO -->
+<section id="accueil">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">
+          <div class="hero-dot"></div>
+          Portfolio &mdash; EPHEC Campus Galileo &mdash; Bloc 3 &mdash; 2026
+        </div>
+        <h1 class="hero-name">Amaury<br><em>Callens</em></h1>
+        <p class="hero-role">Bachelier en Automatisation &mdash; EPHEC Campus Galileo</p>
+        <p class="hero-desc">
+          Passionné par la mécatronique, la robotique collaborative et le prototypage de A à Z.
+          Stage TFE chez DVC s.a. sur un système automatisé complet : CAO, impression 3D FDM,
+          programmation embarquée MicroPython et intégration cobot.
+          Erasmus+ à Varsovie. Bilingue FR&nbsp;/&nbsp;NL.
+        </p>
+        <div class="hero-btns">
+          <a href="#experiences" class="btn btn-primary">Voir mon parcours</a>
+          <a href="#contact" class="btn btn-outline">Me contacter</a>
+        </div>
+        <div class="hero-badges">
+          <span class="badge">Auderghem, Belgique</span>
+          <span class="badge">EPHEC Campus Galileo</span>
+          <span class="badge">Stage DVC s.a.</span>
+          <span class="badge">Erasmus Varsovie</span>
+          <span class="badge">Scoutisme &mdash; 13 ans</span>
+          <span class="badge">Permis B</span>
+          <span class="badge">FR &middot; NL bilingue</span>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="photo_profil.jpg" alt="Amaury Callens"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/>
+        <div class="hero-photo-ph" style="display:none">
+          <p>photo_profil.jpg</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- À PROPOS -->
+<section id="apropos">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="section-label">Qui suis-je</p>
+      <h2 class="section-title">À propos de moi</h2>
+      <p class="section-subtitle">Mon parcours, mes passions et mes objectifs professionnels.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          Je m'appelle <strong style="color:var(--text)">Amaury Callens</strong>, étudiant en dernière
+          année de Bachelier en Automatisation au
+          <a href="https://www.ephec.be/formations/haute-ecole/bachelier-en-automatisation" target="_blank">Campus Galileo de l'EPHEC</a>
+          (Schaerbeek). Passionné par la mécatronique, la robotique collaborative et le
+          prototypage rapide, j'aime concevoir des solutions techniques concrètes — de l'idée
+          à la réalisation physique.
+        </p>
+        <p>
+          Mon Erasmus+ à Varsovie (Politechnika Warszawska) a été le tournant décisif de ma
+          formation : j'y ai découvert la robotique, la dynamique des fluides et approfondi la
+          modélisation 3D — des domaines très peu couverts en Belgique à ce stade. Ces acquis
+          m'ont directement permis de réussir mon stage TFE chez DVC s.a., où j'ai conçu un
+          système automatisé complet alliant CAO, impression 3D FDM et programmation d'un cobot.
+        </p>
+        <p>
+          Bilingue français&nbsp;/ néerlandais, chef scouts depuis 5 ans au sein de l'
+          <a href="https://www.ephetienne.be/" target="_blank">Unité Ephetienne</a>
+          (13 ans de scoutisme au total), je maîtrise la gestion d'équipes et la prise de
+          responsabilités dans des contextes exigeants. Après mon bachelier, je souhaite
+          poursuivre avec un Master technique.
+        </p>
+        <a href="cv.pdf" class="btn btn-outline" style="margin-top:22px;display:inline-flex;" target="_blank">
+          Télécharger mon CV (PDF)
+        </a>
+      </div>
+      <div class="reveal d1">
+        <div class="info-grid">
+          <div class="info-card">
+            <p class="lbl">Formation</p>
+            <p class="val">Bachelier Automatisation</p>
+          </div>
+          <div class="info-card">
+            <p class="lbl">Campus</p>
+            <p class="val"><a href="https://www.ephec.be/contact/campus-galileo" target="_blank" style="color:var(--text)">EPHEC Galileo, Schaerbeek</a></p>
+          </div>
+          <div class="info-card">
+            <p class="lbl">Promotion</p>
+            <p class="val">2023 &mdash; 2026</p>
+          </div>
+          <div class="info-card">
+            <p class="lbl">Localité</p>
+            <p class="val"><a href="https://www.google.com/maps/place/Auderghem/@50.8083967,4.417631,14z" target="_blank" style="color:var(--text)">Auderghem, BE</a></p>
+          </div>
+          <div class="info-card">
+            <p class="lbl">Langues</p>
+            <p class="val">FR &middot; NL &middot; EN</p>
+          </div>
+          <div class="info-card">
+            <p class="lbl">Suite</p>
+            <p class="val">Master technique 2026&mdash;2028</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- COMPÉTENCES -->
+<section id="competences">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="section-label">Savoir-faire</p>
+      <h2 class="section-title">Compétences</h2>
+      <p class="section-subtitle">Compétences techniques, outils pratiqués et certifications officielles.</p>
+    </div>
+    <div class="skills-grid">
+
+      <div class="skill-cat reveal">
+        <div class="skill-cat-header">
+          <h3 class="skill-cat-title">Compétences techniques</h3>
+          <p class="skill-cat-note">Acquises en formation, en cours et lors du stage TFE</p>
+        </div>
+        <ul class="skill-list">
+          <li>
+            <div class="skill-name"><span>Impression 3D FDM (PLA, PETG)</span><span>90%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-w="90"></div></div>
+          </li>
+          <li>
+            <div class="skill-name"><span>CAO 3D — Autodesk Inventor</span><span>80%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-w="80"></div></div>
+          </li>
+          <li>
+            <div class="skill-name"><span>Programmation embarquée — MicroPython / RPi</span><span>80%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-w="80"></div></div>
+          </li>
+          <li>
+            <div class="skill-name"><span>Robotique collaborative — Dobot MG400</span><span>75%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-w="75"></div></div>
+          </li>
+          <li>
+            <div class="skill-name"><span>Microsoft Office (Word, Excel, PowerPoint)</span><span>75%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-w="75"></div></div>
+          </li>
+          <li>
+            <div class="skill-name"><span>Python &middot; Lua &middot; C#</span><span>65%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-w="65"></div></div>
+          </li>
+          <li>
+            <div class="skill-name"><span>Automates industriels (PLC)</span><span>62%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-w="62"></div></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="skill-cat reveal d1">
+        <div class="skill-cat-header">
+          <h3 class="skill-cat-title">Logiciels &amp; outils pratiqués</h3>
+          <p class="skill-cat-note">Maîtrise par la pratique — sans certification officielle</p>
+        </div>
+        <div class="tag-list">
+          <a href="https://www.autodesk.com/fr/products/inventor/overview" target="_blank" class="tag">Autodesk Inventor</a>
+          <a href="https://bambulab.com/fr-fr/x1" target="_blank" class="tag">Bambu Studio</a>
+          <a href="https://www.dobot-robots.com/products/desktop-four-axis/mg400.html" target="_blank" class="tag">Dobot Studio Pro</a>
+          <a href="https://code.visualstudio.com/" target="_blank" class="tag">Visual Studio Code</a>
+          <a href="https://micropython.org/" target="_blank" class="tag">MicroPython</a>
+          <a href="https://www.lua.org/" target="_blank" class="tag">Lua</a>
+          <a href="https://www.overleaf.com/project" target="_blank" class="tag">LaTeX / Overleaf</a>
+          <a href="https://excel.cloud.microsoft/fr-fr/" target="_blank" class="tag">Microsoft Excel</a>
+          <a href="https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html" target="_blank" class="tag">Raspberry Pi Pico</a>
+          <a href="https://projecthub.arduino.cc/hibit/how-to-use-the-l298n-motor-driver-module-0bb697" target="_blank" class="tag">L298N &middot; I2C &middot; PWM</a>
+          <a href="https://www.python.org/" target="_blank" class="tag">Python</a>
+          <a href="https://fr.wikipedia.org/wiki/C_Sharp" target="_blank" class="tag">C#</a>
+          <span class="tag">HTML / CSS</span>
+        </div>
+        <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border)">
+          <h3 class="skill-cat-title" style="font-size:16px;margin-bottom:14px">Certifications officielles</h3>
+          <div class="tag-list">
+            <a href="https://www.netacad.com/courses/it-essentials" target="_blank" class="tag tag-cert">Cisco IT Essentials — 2022</a>
+            <span class="tag tag-cert">Permis B — Belgique</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-cat reveal d2">
+        <div class="skill-cat-header">
+          <h3 class="skill-cat-title">Soft skills</h3>
+          <p class="skill-cat-note">Forgés par le scoutisme, le travail d'équipe et les projets</p>
+        </div>
+        <ul class="skill-list">
+          <li>
+            <div class="skill-name"><span>Persévérance — ne lâche jamais</span><span>95%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-w="95"></div></div>
+          </li>
+          <li>
+            <div class="skill-name"><span>Rigueur et précision</span><span>88%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-w="88"></div></div>
+          </li>
+          <li>
+            <div class="skill-name"><span>Capacité de concentration intense</span><span>85%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-w="85"></div></div>
+          </li>
+          <li>
+            <div class="skill-name"><span>Leadership et gestion de groupe</span><span>82%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-w="82"></div></div>
+          </li>
+          <li>
+            <div class="skill-name"><span>Créativité et résolution de problèmes</span><span>80%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-w="80"></div></div>
+          </li>
+          <li>
+            <div class="skill-name"><span>Esprit d'équipe et organisation</span><span>80%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-w="80"></div></div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- EXPÉRIENCES -->
+<section id="experiences">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="section-label">Parcours</p>
+      <h2 class="section-title">Expériences</h2>
+      <p class="section-subtitle">Chronologie de mon parcours — du scoutisme au stage de fin de cycle.</p>
+    </div>
+
+    <div class="timeline">
+
+      <!-- 01 SCOUTS -->
+      <div class="tl-item reveal">
+        <div class="tl-num accent">01</div>
+        <div class="tl-body">
+          <div class="tl-meta">
+            <span class="tl-date">Depuis 2013 &mdash; aujourd'hui</span>
+            <span class="tl-company"><a href="https://www.ephetienne.be/" target="_blank">Unité Ephetienne &middot; Rhode-Saint-Genèse</a></span>
+          </div>
+          <h3 class="tl-title">Chef Scouts &amp; Chef Baladins — Engagement bénévole</h3>
+          <p class="tl-desc">
+            De nombreuses années de scoutisme (13 ans au total) au sein de l'Unité Ephetienne
+            de Rhode-Saint-Genèse. Chef depuis 5 ans : encadrement bénévole de groupes de jeunes,
+            organisation de camps d'été, animations hebdomadaires et événements de grande envergure.
+            Gestion d'équipes pluridisciplinaires, prise de décision sous contrainte, logistique
+            et développement du sens des responsabilités.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Leadership</span>
+            <span class="tag">Gestion d'équipe</span>
+            <span class="tag">Organisation</span>
+            <span class="tag">Bénévolat</span>
+            <span class="tag">Communication</span>
+            <span class="tag">13 ans de scoutisme</span>
+          </div>
+          <div class="photo-single">
+            <img src="photo_scouts.jpg" alt="Chef Scouts — Unité Ephetienne"
+                 onerror="this.parentElement.innerHTML='<div class=photo-ph><span>photo_scouts.jpg</span></div>';"/>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 BACHELIER -->
+      <div class="tl-item reveal d1">
+        <div class="tl-num">02</div>
+        <div class="tl-body">
+          <div class="tl-meta">
+            <span class="tl-date">2023 &mdash; 2026</span>
+            <span class="tl-company"><a href="https://www.ephec.be/formations/haute-ecole/bachelier-en-automatisation" target="_blank">EPHEC Campus Galileo &middot; Schaerbeek</a></span>
+          </div>
+          <h3 class="tl-title">Bachelier en Automatisation</h3>
+          <p class="tl-desc">
+            Formation couvrant les automatismes industriels (PLC), les réseaux industriels,
+            l'électricité industrielle, la pneumatique, la mécanique et la robotique.
+            Cours de modélisation 3D sur Autodesk Inventor — compétence directement mise en
+            pratique lors du stage TFE. Projets pratiques en atelier et laboratoire.
+            Semestre Erasmus+ à Varsovie (Pologne).
+          </p>
+          <div class="tag-list">
+            <span class="tag">PLC / Automates</span>
+            <span class="tag">Électricité industrielle</span>
+            <span class="tag">Pneumatique</span>
+            <span class="tag">Modélisation Inventor</span>
+            <span class="tag">Robotique</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 ERASMUS -->
+      <div class="tl-item reveal d2">
+        <div class="tl-num">03</div>
+        <div class="tl-body">
+          <div class="tl-meta">
+            <span class="tl-date">2025 &mdash; 2026 &middot; Semestre Erasmus+</span>
+            <span class="tl-company"><a href="https://www.pw.edu.pl/" target="_blank">Politechnika Warszawska &middot; Varsovie, Pologne</a></span>
+          </div>
+          <h3 class="tl-title">Erasmus+ — Mobilité académique internationale</h3>
+          <p class="tl-desc">
+            Semestre à la Politechnika Warszawska (Varsovie). Cours techniques en anglais dans
+            un environnement international : robotique, dynamique des fluides, modélisation
+            avancée. Programmation d'un bras robot industriel en cours de robotique — expérience
+            directement en lien avec le stage TFE. Participation au salon
+            <a href="https://industryweek.pl/en/" target="_blank">Warsaw Industry Week</a>
+            (5 novembre 2025, PTAK Warsaw Expo). Cet Erasmus a été déterminant : en Belgique,
+            la robotique et la dynamique des fluides n'étaient pas encore enseignées à ce stade
+            de la formation — Varsovie m'a donné les bases qui ont rendu le projet TFE possible.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Robotique</span>
+            <span class="tag">Dynamique des fluides</span>
+            <span class="tag">Modélisation avancée</span>
+            <span class="tag">Anglais technique</span>
+            <span class="tag">Warsaw Industry Week</span>
+          </div>
+          <div class="photo-single">
+            <img src="photo_erasmus_robot.jpg" alt="Programmation bras robot industriel — Erasmus Varsovie"
+                 class="contain"
+                 onerror="this.parentElement.innerHTML='<div class=photo-ph><span>photo_erasmus_robot.jpg</span></div>';"/>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 STAGE TFE DVC -->
+      <div class="tl-item reveal d3">
+        <div class="tl-num accent">04</div>
+        <div class="tl-body">
+          <div class="tl-meta">
+            <span class="tl-date">Février 2026 &mdash; Juin 2026</span>
+            <span class="tl-company"><a href="https://dvc-co.com/fr/" target="_blank">DVC s.a. &middot; Nivelles, BE</a></span>
+          </div>
+          <h3 class="tl-title">Technicien en Automatisation — Stage TFE</h3>
+          <p class="tl-desc">
+            Conception et prototypage complet d'un système automatisé de dépôt de joint
+            polyuréthane bi-composant pour boîtiers de moteurs électriques. Développement
+            de pompes à vis d'Archimède par impression 3D FDM (PLA), intégrées sur un bras
+            collaboratif
+            <a href="https://www.dobot-robots.com/products/desktop-four-axis/mg400.html" target="_blank">Dobot MG400</a>.
+            Programmation de l'électronique de contrôle
+            (<a href="https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html" target="_blank">Raspberry Pi Pico</a>,
+            MicroPython) pour gérer le ratio de mélange (100:23) et le débit des fluides
+            avec précision. Analyse économique démontrant la rentabilité de l'internalisation
+            du procédé.
+          </p>
+          <div class="tag-list">
+            <span class="tag">CAO Autodesk Inventor</span>
+            <span class="tag">Impression 3D FDM</span>
+            <a href="https://www.dobot-robots.com/products/desktop-four-axis/mg400.html" target="_blank" class="tag">Dobot MG400</a>
+            <span class="tag">MicroPython</span>
+            <a href="https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html" target="_blank" class="tag">Raspberry Pi Pico</a>
+            <span class="tag">L298N &middot; I2C &middot; PWM</span>
+            <span class="tag">Lua</span>
+          </div>
+          <div class="photo-single">
+            <img src="photo_dvc_projet.jpg" alt="Prototype — système automatisé TFE"
+                 onerror="this.parentElement.innerHTML='<div class=photo-ph><span>photo_dvc_projet.jpg</span></div>';"/>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- SWOT -->
+<section id="swot">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="section-label">Analyse réflexive</p>
+      <h2 class="section-title">Mon analyse SWOT</h2>
+      <p class="section-subtitle">
+        Réflexion honnête sur mes atouts, axes d'amélioration, opportunités du marché et facteurs externes.
+      </p>
+    </div>
+    <div class="swot-grid reveal">
+      <div class="swot-cell swot-s">
+        <div class="swot-letter">S</div>
+        <div class="swot-word">Forces &middot; Strengths</div>
+        <ul class="swot-list">
+          <li>Persévérance absolue — ne lâche jamais un problème avant de l'avoir résolu</li>
+          <li>Capacité de concentration intense dès qu'un sujet m'intéresse vraiment</li>
+          <li>Polyvalence mécatronique : CAO, fabrication 3D, électronique et code dans un même projet</li>
+          <li>Bilingue FR/NL, anglais pratiqué lors de l'Erasmus+ à Varsovie</li>
+          <li>Leadership et gestion de groupes forgés par 5 ans comme chef scouts</li>
+          <li>Rigueur, précision et sens de l'organisation</li>
+        </ul>
+      </div>
+      <div class="swot-cell swot-w">
+        <div class="swot-letter">W</div>
+        <div class="swot-word">Faiblesses &middot; Weaknesses</div>
+        <ul class="swot-list">
+          <li>Tendance à générer trop d'idées en parallèle — besoin de se focaliser sur une chose à la fois</li>
+          <li>Temps d'amorçage parfois long avant d'entrer pleinement dans le flux de travail</li>
+          <li>Communication technique orale parfois peu structurée face à la complexité d'un sujet</li>
+        </ul>
+      </div>
+      <div class="swot-cell swot-o">
+        <div class="swot-letter">O</div>
+        <div class="swot-word">Opportunités &middot; Opportunities</div>
+        <ul class="swot-list">
+          <li>Forte demande en profils mécatroniques capables de concevoir des machines sur mesure</li>
+          <li>Industrie 4.0 : profils hybrides (CAO + code + électronique) rares et très recherchés</li>
+          <li>Réseau professionnel construit via DVC s.a., Siloba et l'Erasmus+ à Varsovie</li>
+          <li>Relocalisation industrielle en Europe = nouveaux besoins en automatisation sur mesure</li>
+        </ul>
+      </div>
+      <div class="swot-cell swot-t">
+        <div class="swot-letter">T</div>
+        <div class="swot-word">Menaces &middot; Threats</div>
+        <ul class="swot-list">
+          <li>Évolution rapide des protocoles industriels : nécessité d'une veille technologique constante</li>
+          <li>Concurrence de profils ingénieurs avec davantage d'années de formation</li>
+          <li>IA générative qui commence à automatiser certaines tâches de conception et de code</li>
+          <li>Marché du premier emploi exigeant pour les jeunes diplômés juniors</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ACTIVITÉS -->
+<section id="activites">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="section-label">Vie académique et engagements</p>
+      <h2 class="section-title">Activités &amp; Engagements</h2>
+      <p class="section-subtitle">
+        Salon technique international, visites d'entreprise, service à l'institution et journée emploi-formation.
+      </p>
+    </div>
+
+    <div class="act-grid">
+
+      <!-- SALON WARSAW -->
+      <div class="act-card full reveal">
+        <span class="act-tag">Salon technique &mdash; Erasmus</span>
+        <h3 class="act-title">Warsaw Industry Week — PTAK Warsaw Expo</h3>
+        <p class="act-date">5 novembre 2025 &middot; <a href="https://industryweek.pl/en/" target="_blank">industryweek.pl</a> &middot; Varsovie, Pologne</p>
+        <p class="act-desc">
+          Participation au plus grand salon industriel d'Europe centrale et orientale, organisé au
+          <a href="https://industryweek.pl/en/" target="_blank">PTAK Warsaw Expo</a>.
+          Le <strong style="color:var(--text)">Warsaw Industry Week</strong> rassemble les leaders
+          mondiaux de l'industrie innovante : usinage métal et bois, soudage, hydraulique et
+          pneumatique, découpe laser, impression 3D multi-matériaux (béton, céramique, argile, ciment),
+          robotique et automatisation, métrologie et logiciels industriels. Découverte notamment
+          du stand de la <a href="https://www.pw.edu.pl/" target="_blank">Politechnika Warszawska</a>
+          et des dernières solutions d'automatisation en démonstration.
+        </p>
+        <div class="domain-pills">
+          <span class="domain-pill">Robotique et Automatisation</span>
+          <span class="domain-pill">Impression 3D innovante</span>
+          <span class="domain-pill">Usinage métal / bois</span>
+          <span class="domain-pill">Découpe laser</span>
+          <span class="domain-pill">Hydraulique et Pneumatique</span>
+          <span class="domain-pill">Métrologie</span>
+          <span class="domain-pill">Logiciels industriels</span>
+          <span class="domain-pill">Soudage</span>
+        </div>
+        <div class="photo-grid-4" style="margin-top:22px">
+          <div class="photo-item" style="aspect-ratio:3/2">
+            <img src="photo_salon_entree.jpg" alt="Entrée PTAK Warsaw Expo"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/>
+            <div class="photo-ph" style="display:none"><span>photo_salon_entree.jpg</span></div>
+          </div>
+          <div class="photo-item" style="aspect-ratio:3/2">
+            <img src="photo_salon_politech.jpg" alt="Stand Politechnika Warszawska"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/>
+            <div class="photo-ph" style="display:none"><span>photo_salon_politech.jpg</span></div>
+          </div>
+          <div class="photo-item" style="aspect-ratio:3/2">
+            <img src="photo_salon_automation.jpg" alt="Automation Solution Design"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/>
+            <div class="photo-ph" style="display:none"><span>photo_salon_automation.jpg</span></div>
+          </div>
+          <div class="photo-item" style="aspect-ratio:3/2">
+            <img src="photo_salon_3dprint.jpg" alt="Imprimante 3D béton / argile"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/>
+            <div class="photo-ph" style="display:none"><span>photo_salon_3dprint.jpg</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VISITE DVC -->
+      <div class="act-card reveal">
+        <span class="act-tag">Visite d'entreprise</span>
+        <h3 class="act-title">DVC s.a.</h3>
+        <p class="act-date">Février — Juin 2026 &middot; <a href="https://dvc-co.com/fr/" target="_blank">dvc-co.com</a> &middot; Nivelles, BE</p>
+        <p class="act-desc">
+          Immersion complète dans les installations de <a href="https://dvc-co.com/fr/" target="_blank">DVC s.a.</a>,
+          PME spécialisée dans les systèmes de moteurs et l'automatisation sur mesure.
+          Découverte des processus de production, des équipements (cobots, imprimantes 3D
+          industrielles, machines d'assemblage) et de l'organisation interne d'une entreprise
+          industrielle belge active à l'international.
+        </p>
+        <div class="photo-single" style="margin-top:20px">
+          <img src="photo_dvc.jpg" alt="DVC s.a. — entreprise"
+               onerror="this.parentElement.innerHTML='<div class=photo-ph><span>photo_dvc.jpg</span></div>';"/>
+        </div>
+      </div>
+
+      <!-- VISITE SILOBA -->
+      <div class="act-card full reveal d1">
+        <span class="act-tag">Visite d'entreprise</span>
+        <h3 class="act-title">Siloba</h3>
+        <p class="act-date">2025 — 2026 &middot; <a href="https://www.siloba.com" target="_blank">siloba.com</a> &middot; Belgique</p>
+        <p class="act-desc">
+          Visite de <a href="https://www.siloba.com" target="_blank">Siloba</a>, entreprise spécialisée
+          dans les systèmes de manutention industrielle en vrac : silos de stockage, transport
+          pneumatique, filtration, mélange et pesage industriel. Découverte de l'atelier de
+          fabrication (rez-de-chaussée) et des bureaux d'ingénierie (étage), avec une vue
+          complète sur le cycle de conception, fabrication et mise en service des installations.
+        </p>
+        <div class="photo-grid-3" style="margin-top:20px">
+          <div class="photo-item" style="aspect-ratio:4/3">
+            <img src="photo_siloba_atelier.jpg" alt="Atelier Siloba"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/>
+            <div class="photo-ph" style="display:none"><span>photo_siloba_atelier.jpg</span></div>
+          </div>
+          <div class="photo-item" style="aspect-ratio:4/3">
+            <img src="photo_siloba_bureau.jpg" alt="Bureaux Siloba"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/>
+            <div class="photo-ph" style="display:none"><span>photo_siloba_bureau.jpg</span></div>
+          </div>
+          <div class="photo-item" style="aspect-ratio:4/3">
+            <img src="photo_siloba_machine1.jpg" alt="Machine Siloba"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/>
+            <div class="photo-ph" style="display:none"><span>photo_siloba_machine1.jpg</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HACKATHON -->
+      <div class="act-card full reveal d2">
+        <span class="act-tag">Service à l'institution &mdash; Semaine internationale Bloc 2</span>
+        <h3 class="act-title">Hackathon — Semaine internationale EPHEC</h3>
+        <p class="act-date">Bloc 2 &middot; EPHEC &middot; Louvain-la-Neuve</p>
+        <p class="act-desc">
+          Participation à la semaine internationale organisée par l'EPHEC à Louvain-la-Neuve.
+          Format hackathon sur un weekend : travailler en équipe autour d'un défi technique concret.
+          <br><br>
+          <strong style="color:var(--text)">Projet :</strong> moderniser un ancien appareil électronique.
+          Notre équipe a pris un vieux téléphone fixe et l'a entièrement repensé : ajout d'un
+          clavier Arduino sous le clavier d'origine, reconnexion et modernisation de la sonnette
+          d'époque, intégration d'un haut-parleur. Le tout codé pour permettre de communiquer
+          via Discord — un téléphone fixe des années 80 transformé en client Discord moderne.
+        </p>
+        <div class="domain-pills">
+          <span class="domain-pill">Arduino</span>
+          <span class="domain-pill">Électronique de récupération</span>
+          <span class="domain-pill">Prototypage rapide</span>
+          <span class="domain-pill">API Discord</span>
+        </div>
+        <div class="photo-grid-3" style="margin-top:22px">
+          <div class="photo-item" style="aspect-ratio:3/2">
+            <img src="photo_hackathon_1.jpg" alt="Hackathon semaine internationale 1"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/>
+            <div class="photo-ph" style="display:none"><span>photo_hackathon_1.jpg</span></div>
+          </div>
+          <div class="photo-item" style="aspect-ratio:3/2">
+            <img src="photo_hackathon_2.jpg" alt="Hackathon semaine internationale 2"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/>
+            <div class="photo-ph" style="display:none"><span>photo_hackathon_2.jpg</span></div>
+          </div>
+          <div class="photo-item" style="aspect-ratio:3/2">
+            <img src="photo_hackathon_3.jpg" alt="Hackathon semaine internationale 3"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/>
+            <div class="photo-ph" style="display:none"><span>photo_hackathon_3.jpg</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JEF -->
+      <div class="act-card reveal d3">
+        <span class="act-tag">JEF — Journée Emploi Formation</span>
+        <h3 class="act-title">Journée Emploi Formation</h3>
+        <p class="act-date">Bloc 3 &middot; EPHEC Campus Galileo</p>
+        <p class="act-desc">
+          Participation à la JEF, l'événement annuel de l'EPHEC où des entreprises viennent
+          rencontrer les étudiants sur le campus. Rencontre avec plusieurs acteurs du secteur :
+          <a href="https://www.ecam.be/" target="_blank">l'ECAM</a> (haute école d'ingénieurs),
+          <a href="https://www.ronveaux.com/" target="_blank">Ronveaux</a>,
+          <a href="https://www.aspria.com/" target="_blank">Aspria</a>
+          et d'autres entreprises du secteur technique et industriel belge. Échanges avec des
+          professionnels et découverte des attentes concrètes du marché du travail.
+        </p>
+      </div>
+
+      <!-- JOB ÉTUDIANT -->
+      <div class="act-card reveal d4">
+        <span class="act-tag">Job étudiant</span>
+        <h3 class="act-title">Assistant camp de langue</h3>
+        <p class="act-date">Août 2021 &amp; 2022 &middot; <a href="https://ruysschaert.be/" target="_blank">Ruysschaert The Language Academy</a> &middot; Thourout</p>
+        <p class="act-desc">
+          Poste d'animateur assistant lors des camps de langue organisés par
+          <a href="https://ruysschaert.be/" target="_blank">Ruysschaert</a> (Thourout).
+          Encadrement de jeunes dans un contexte multilingue, activités d'immersion et animation
+          de groupe — expérience complémentaire au scoutisme, renforçant les compétences de
+          communication et de gestion de groupe.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- PIX -->
+<section id="pix">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="section-label">Compétences numériques</p>
+      <h2 class="section-title">Score PIX</h2>
+      <p class="section-subtitle">
+        Objectif Bloc 3 : <strong style="color:var(--text)">80 niveaux validés</strong>.
+        Code campagne : <strong style="color:var(--blue-lt)">JPAHRW343</strong>.
+        Deadline Q2 : <strong style="color:var(--text)">16 juin 2026 &mdash; 12h00</strong>.
+      </p>
+    </div>
+    <div class="pix-wrap reveal">
+      <div class="pix-badge">
+        <div class="pix-badge-num">À FAIRE<br>URGENT</div>
+      </div>
+      <div class="pix-body">
+        <h3>PIX — Obligatoire, évalué, à faire maintenant</h3>
+        <p>
+          PIX est le seul élément évalué en Bloc 3. Score actuel :
+          <strong style="color:#D4A04A">0 / 80 niveaux</strong>.
+          Connecte-toi sur <a href="https://pix.org" target="_blank">pix.org</a>
+          avec ton mail EPHEC, rejoins la campagne
+          <strong style="color:var(--text)">JPAHRW343</strong>
+          et soumets avant le <strong style="color:var(--text)">16 juin 2026 à 12h00</strong>.
+          Fais-le progressivement, pas en une nuit.
+        </p>
+      </div>
+    </div>
+    <div class="pix-domains reveal d1">
+      <div class="pix-domain">
+        <div class="pix-domain-name">Informations et données</div>
+        <div class="pix-domain-lvl">Niveaux validés : à compléter / 16</div>
+        <div class="pix-bar"><div class="pix-fill" data-w="0"></div></div>
+      </div>
+      <div class="pix-domain">
+        <div class="pix-domain-name">Communication et collaboration</div>
+        <div class="pix-domain-lvl">Niveaux validés : à compléter / 16</div>
+        <div class="pix-bar"><div class="pix-fill" data-w="0"></div></div>
+      </div>
+      <div class="pix-domain">
+        <div class="pix-domain-name">Création de contenu</div>
+        <div class="pix-domain-lvl">Niveaux validés : à compléter / 16</div>
+        <div class="pix-bar"><div class="pix-fill" data-w="0"></div></div>
+      </div>
+      <div class="pix-domain">
+        <div class="pix-domain-name">Protection et sécurité</div>
+        <div class="pix-domain-lvl">Niveaux validés : à compléter / 16</div>
+        <div class="pix-bar"><div class="pix-fill" data-w="0"></div></div>
+      </div>
+      <div class="pix-domain">
+        <div class="pix-domain-name">Environnement numérique</div>
+        <div class="pix-domain-lvl">Niveaux validés : à compléter / 16</div>
+        <div class="pix-bar"><div class="pix-fill" data-w="0"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PRÉVENTION -->
+<section id="prevention">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="section-label">Sécurité et certifications</p>
+      <h2 class="section-title">Prévention &amp; Sécurité</h2>
+      <p class="section-subtitle">Certifications obtenues et pratiques de sécurité en environnements techniques.</p>
+    </div>
+    <div class="prev-grid">
+      <div class="prev-card reveal">
+        <span class="prev-chip sec">Secondaire &mdash; 2022</span>
+        <h4 class="prev-card-title">
+          <a href="https://www.netacad.com/courses/it-essentials" target="_blank" style="color:var(--text)">
+            Cisco Networking Academy — IT Essentials
+          </a>
+        </h4>
+        <p class="prev-card-desc">
+          Certification obtenue en 2022 au Don Bosco (Halle), dans le cadre de la
+          formation en Informatique Industrielle. Couvre les bases matérielles et logicielles
+          des systèmes informatiques, la sécurité des équipements, les réseaux locaux et les
+          bonnes pratiques IT en environnement professionnel.
+        </p>
+      </div>
+      <div class="prev-card reveal d1">
+        <span class="prev-chip done">Validé</span>
+        <h4 class="prev-card-title">Sécurité en atelier et laboratoire — EPHEC</h4>
+        <p class="prev-card-desc">
+          Application des règles de sécurité lors des travaux pratiques en atelier et
+          laboratoire électrique : gestion des risques électriques et mécaniques,
+          port des EPI, procédures d'urgence.
+        </p>
+      </div>
+      <div class="prev-card reveal d2">
+        <span class="prev-chip done">Pratique</span>
+        <h4 class="prev-card-title">Sécurité cobot et systèmes embarqués — Stage DVC</h4>
+        <p class="prev-card-desc">
+          Application des normes de sécurité lors du stage : manipulation et programmation
+          du cobot Dobot MG400, gestion des fluides bi-composants sous pression (polyuréthane),
+          câblage électronique et sécurité des drivers de puissance.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="section-label">Me joindre</p>
+      <h2 class="section-title">Contact</h2>
+      <p class="section-subtitle">Disponible pour toute opportunité de Master technique ou de collaboration.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-items reveal">
+        <div class="contact-item">
+          <div class="contact-line"></div>
+          <div>
+            <p class="contact-lbl">Email</p>
+            <p class="contact-val"><a href="mailto:amaurycallens2004@gmail.com">amaurycallens2004@gmail.com</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-line"></div>
+          <div>
+            <p class="contact-lbl">Téléphone</p>
+            <p class="contact-val">+32 472 04 17 31</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-line"></div>
+          <div>
+            <p class="contact-lbl">LinkedIn</p>
+            <p class="contact-val"><a href="https://www.linkedin.com/in/amaury-callens-ab6286261" target="_blank">amaury-callens-ab6286261</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-line"></div>
+          <div>
+            <p class="contact-lbl">CV complet</p>
+            <p class="contact-val"><a href="cv.pdf" target="_blank">Télécharger mon CV (PDF)</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-line"></div>
+          <div>
+            <p class="contact-lbl">Localité</p>
+            <p class="contact-val"><a href="https://www.google.com/maps/place/Auderghem/@50.8083967,4.417631,14z" target="_blank">Auderghem, Belgique</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="contact-quote-box reveal d2">
+        <blockquote>&laquo;&nbsp;Choisir, c'est renoncer.&nbsp;&raquo;</blockquote>
+        <cite>Devise personnelle &mdash; Amaury Callens &mdash; Bachelier Automatisation, EPHEC 2026</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>&copy; 2026 &nbsp;<strong>Amaury Callens</strong>&nbsp; &middot; Portfolio EPHEC Campus Galileo &middot; Bachelier en Automatisation</p>
+  </div>
+</footer>
+
+
+<script>
+const ro = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target)}});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+const bo = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.width=e.target.dataset.w+'%';
+      bo.unobserve(e.target);
+    }
+  });
+},{threshold:.2});
+document.querySelectorAll('.skill-fill,.pix-fill').forEach(bar=>{
+  bar.style.width='0';bo.observe(bar);
+});
+
+const secs=document.querySelectorAll('section[id]');
+const nls=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{if(window.scrollY>=s.offsetTop-100)cur=s.id});
+  nls.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+cur?'var(--text)':''});
+},{passive:true});
+</script>
+</body>
+</html>
