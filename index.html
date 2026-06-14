@@ -378,10 +378,10 @@ footer strong{color:var(--blue-pale)}
         <h1 class="hero-name">Amaury<br><em>Callens</em></h1>
         <p class="hero-role">Bachelier en Automatisation &mdash; EPHEC Campus Galileo</p>
         <p class="hero-desc">
-          Passionné par la mécatronique, la robotique collaborative et le prototypage de A à Z.
-          Stage TFE chez DVC s.a. sur un système automatisé complet : CAO, impression 3D FDM,
+          <strong style="color:var(--blue-lt)">Passionné par</strong> la mécatronique, la robotique collaborative et le prototypage de A à Z.
+          <strong>Stage TFE</strong> chez DVC s.a. sur un système automatisé complet : CAO, impression 3D FDM,
           programmation embarquée MicroPython et intégration cobot.
-          Erasmus+ à Varsovie. Bilingue FR&nbsp;/&nbsp;NL.
+          <strong>Erasmus+</strong> à Varsovie. Bilingue FR&nbsp;/&nbsp;NL.
         </p>
         <div class="hero-btns">
           <a href="#experiences" class="btn btn-primary">Voir mon parcours</a>
@@ -627,9 +627,17 @@ footer strong{color:var(--blue-pale)}
             <span class="tag">Communication</span>
             <span class="tag">13 ans de scoutisme</span>
           </div>
-          <div class="photo-single">
-            <img src="photo_scouts.jpg" alt="Chef Scouts — Unité Ephetienne"
-                 onerror="this.parentElement.innerHTML='<div class=photo-ph><span>photo_scouts.jpg</span></div>';"/>
+          <div class="photo-grid-2" style="margin-top:20px">
+            <div class="photo-item" style="aspect-ratio:4/3">
+              <img src="photo_scouts.jpg" alt="Chef Scouts — Unité Ephetienne"
+                   onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/>
+              <div class="photo-ph" style="display:none"><span>photo_scouts.jpg</span></div>
+            </div>
+            <div class="photo-item" style="aspect-ratio:4/3">
+              <img src="photo_baladin.jpg" alt="Chef Baladins — Unité Ephetienne"
+                   onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/>
+              <div class="photo-ph" style="display:none"><span>photo_baladin.jpg</span></div>
+            </div>
           </div>
         </div>
       </div>
@@ -642,13 +650,16 @@ footer strong{color:var(--blue-pale)}
             <span class="tl-date">2023 &mdash; 2026</span>
             <span class="tl-company"><a href="https://www.ephec.be/formations/haute-ecole/bachelier-en-automatisation" target="_blank">EPHEC Campus Galileo &middot; Schaerbeek</a></span>
           </div>
-          <h3 class="tl-title">Bachelier en Automatisation</h3>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:12px">
+            <h3 class="tl-title" style="margin-bottom:0">Bachelier en Automatisation</h3>
+            <img src="logo_ephec.jpg" alt="Logo EPHEC" style="height:90px;object-fit:contain;opacity:.85;flex-shrink:0" onerror="this.style.display='none'"/>
+          </div>
           <p class="tl-desc">
             Formation couvrant les automatismes industriels (PLC), les réseaux industriels,
             l'électricité industrielle, la pneumatique, la mécanique et la robotique.
             Cours de modélisation 3D sur Autodesk Inventor — compétence directement mise en
             pratique lors du stage TFE. Projets pratiques en atelier et laboratoire.
-            Semestre Erasmus+ à Varsovie (Pologne).
+            Semestre Erasmus+ à Varsovie 🇵🇱 (Pologne). Formation basée à l'EPHEC Campus Galileo 🇧🇪 (Schaerbeek, Belgique).
           </p>
           <div class="tag-list">
             <span class="tag">PLC / Automates</span>
@@ -724,6 +735,12 @@ footer strong{color:var(--blue-pale)}
             <span class="tag">L298N &middot; I2C &middot; PWM</span>
             <span class="tag">Lua</span>
           </div>
+          <div style="margin-top:20px;padding:20px 24px;background:rgba(58,110,234,.06);border-left:2px solid var(--blue);border-radius:0 var(--radius-md) var(--radius-md) 0;">
+            <blockquote style="font-family:'Fraunces',serif;font-size:16px;font-style:italic;color:var(--text);line-height:1.55;margin-bottom:8px;">
+              &laquo;&nbsp;Fais tes armes et reste en contact avec nous. Je suis persuadé qu'on pourrait faire de chouettes choses ensemble.&nbsp;&raquo;
+            </blockquote>
+            <cite style="font-size:12px;color:var(--text-dim);font-style:normal;">— Marc Vertongen, CEO DVC s.a.</cite>
+          </div>
           <div class="photo-single">
             <img src="photo_dvc_projet.jpg" alt="Prototype — système automatisé TFE"
                  onerror="this.parentElement.innerHTML='<div class=photo-ph><span>photo_dvc_projet.jpg</span></div>';"/>
@@ -755,7 +772,7 @@ footer strong{color:var(--blue-pale)}
           <li>Capacité de concentration intense dès qu'un sujet m'intéresse vraiment</li>
           <li>Polyvalence mécatronique : CAO, fabrication 3D, électronique et code dans un même projet</li>
           <li>Bilingue FR/NL, anglais pratiqué lors de l'Erasmus+ à Varsovie</li>
-          <li>Leadership et gestion de groupes forgés par 5 ans comme chef scouts</li>
+          <li>Leadership et gestion de groupes forgés par 5 ans d'expérience en tant que chef scouts</li>
           <li>Rigueur, précision et sens de l'organisation</li>
         </ul>
       </div>
@@ -857,7 +874,10 @@ footer strong{color:var(--blue-pale)}
 
       <!-- VISITE DVC -->
       <div class="act-card reveal">
-        <span class="act-tag">Visite d'entreprise</span>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">
+          <span class="act-tag" style="margin-bottom:0">Visite d'entreprise</span>
+          <img src="logo_dvc.jpg" alt="Logo DVC" style="height:130px;object-fit:contain;opacity:.85" onerror="this.style.display='none'"/>
+        </div>
         <h3 class="act-title">DVC s.a.</h3>
         <p class="act-date">Février — Juin 2026 &middot; <a href="https://dvc-co.com/fr/" target="_blank">dvc-co.com</a> &middot; Nivelles, BE</p>
         <p class="act-desc">
@@ -875,7 +895,10 @@ footer strong{color:var(--blue-pale)}
 
       <!-- VISITE SILOBA -->
       <div class="act-card full reveal d1">
-        <span class="act-tag">Visite d'entreprise</span>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">
+          <span class="act-tag" style="margin-bottom:0">Visite d'entreprise</span>
+          <img src="logo_siloba.jpg" alt="Logo Siloba" style="height:84px;object-fit:contain;opacity:.85" onerror="this.style.display='none'"/>
+        </div>
         <h3 class="act-title">Siloba</h3>
         <p class="act-date">2025 — 2026 &middot; <a href="https://www.siloba.com" target="_blank">siloba.com</a> &middot; Belgique</p>
         <p class="act-desc">
@@ -960,18 +983,44 @@ footer strong{color:var(--blue-pale)}
         </p>
       </div>
 
-      <!-- JOB ÉTUDIANT -->
-      <div class="act-card reveal d4">
-        <span class="act-tag">Job étudiant</span>
-        <h3 class="act-title">Assistant camp de langue</h3>
-        <p class="act-date">Août 2021 &amp; 2022 &middot; <a href="https://ruysschaert.be/" target="_blank">Ruysschaert The Language Academy</a> &middot; Thourout</p>
-        <p class="act-desc">
-          Poste d'animateur assistant lors des camps de langue organisés par
-          <a href="https://ruysschaert.be/" target="_blank">Ruysschaert</a> (Thourout).
-          Encadrement de jeunes dans un contexte multilingue, activités d'immersion et animation
-          de groupe — expérience complémentaire au scoutisme, renforçant les compétences de
-          communication et de gestion de groupe.
-        </p>
+      <!-- JOBS ÉTUDIANTS -->
+      <div class="act-card full reveal d4">
+        <span class="act-tag">Jobs étudiants</span>
+        <h3 class="act-title">Expériences professionnelles parallèles</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:18px">
+
+          <div style="border:1px solid var(--border);border-radius:var(--radius-md);padding:20px">
+            <p style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-lt);margin-bottom:8px">2021 &amp; 2022 &middot; Thourout</p>
+            <h4 style="font-family:'Fraunces',serif;font-size:16px;color:var(--text);margin-bottom:8px">
+              <a href="https://ruysschaert.be/" target="_blank" style="color:var(--text)">Assistant camp de langue — Ruysschaert</a>
+            </h4>
+            <p style="font-size:13px;color:var(--text-muted);line-height:1.65">
+              Encadrement de jeunes dans un contexte multilingue lors des camps de langue.
+              Animation de groupe, activités d'immersion et gestion quotidienne des participants
+              en environnement bilingue FR/NL.
+            </p>
+          </div>
+
+          <div style="border:1px solid var(--border);border-radius:var(--radius-md);padding:20px">
+            <p style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-lt);margin-bottom:8px">2020 &middot; Waterloo</p>
+            <h4 style="font-family:'Fraunces',serif;font-size:16px;color:var(--text);margin-bottom:8px">Professeur de tennis</h4>
+            <p style="font-size:13px;color:var(--text-muted);line-height:1.65">
+              Enseignement du tennis auprès de jeunes et adultes à Waterloo.
+              Développement de la pédagogie et de la patience.
+            </p>
+          </div>
+
+          <div style="border:1px solid var(--border);border-radius:var(--radius-md);padding:20px">
+            <p style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-lt);margin-bottom:8px">Mai 2022 &middot; Bruxelles</p>
+            <h4 style="font-family:'Fraunces',serif;font-size:16px;color:var(--text);margin-bottom:8px">Steward événementiel — Tour &amp; Taxis</h4>
+            <p style="font-size:13px;color:var(--text-muted);line-height:1.65">
+              Steward lors d'un événement au site historique Tour &amp; Taxis (Bruxelles).
+              Gestion des flux, accueil et orientation du public, coordination avec les équipes
+              sur le terrain — expérience événementielle professionnelle de grande échelle.
+            </p>
+          </div>
+
+        </div>
       </div>
 
     </div>
@@ -986,54 +1035,80 @@ footer strong{color:var(--blue-pale)}
       <p class="section-label">Compétences numériques</p>
       <h2 class="section-title">Score PIX</h2>
       <p class="section-subtitle">
-        Objectif Bloc 3 : <strong style="color:var(--text)">80 niveaux validés</strong>.
-        Code campagne : <strong style="color:var(--blue-lt)">JPAHRW343</strong>.
-        Deadline Q2 : <strong style="color:var(--text)">16 juin 2026 &mdash; 12h00</strong>.
+        Score final : <strong style="color:var(--blue-lt)">767 PIX</strong> sur 1024 maximum.
+        Objectif Bloc 3 de 80 niveaux <strong style="color:var(--blue-lt)">atteint</strong>.
+        Campagne <strong style="color:var(--text)">JPAHRW343</strong> soumise avec l'adresse mail EPHEC.
       </p>
     </div>
-    <div class="pix-wrap reveal">
-      <div class="pix-badge">
-        <div class="pix-badge-num">À FAIRE<br>URGENT</div>
+    <div class="pix-wrap reveal" style="border-color:var(--border-h)">
+      <div class="pix-badge" style="border-color:var(--blue);">
+        <div style="font-family:'Fraunces',serif;font-size:30px;font-weight:600;color:var(--blue-lt);line-height:1">767</div>
+        <div style="font-size:9px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.1em;margin-top:3px">PIX</div>
       </div>
       <div class="pix-body">
-        <h3>PIX — Obligatoire, évalué, à faire maintenant</h3>
-        <p>
-          PIX est le seul élément évalué en Bloc 3. Score actuel :
-          <strong style="color:#D4A04A">0 / 80 niveaux</strong>.
-          Connecte-toi sur <a href="https://pix.org" target="_blank">pix.org</a>
-          avec ton mail EPHEC, rejoins la campagne
-          <strong style="color:var(--text)">JPAHRW343</strong>
-          et soumets avant le <strong style="color:var(--text)">16 juin 2026 à 12h00</strong>.
-          Fais-le progressivement, pas en une nuit.
-        </p>
+        <h3>Objectif Bloc 3 atteint</h3>
+        <p>16 compétences numériques évaluées sur 5 domaines, avec un niveau de 4 à 6 par compétence — bien au-delà de l'objectif requis pour le Bloc 3.</p>
       </div>
     </div>
     <div class="pix-domains reveal d1">
+
       <div class="pix-domain">
         <div class="pix-domain-name">Informations et données</div>
-        <div class="pix-domain-lvl">Niveaux validés : à compléter / 16</div>
-        <div class="pix-bar"><div class="pix-fill" data-w="0"></div></div>
+        <div class="pix-domain-lvl">3 compétences</div>
+        <div class="pix-bar"><div class="pix-fill" data-w="76"></div></div>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim)"><span>Mener une recherche et une veille</span><span style="color:var(--blue-pale);font-weight:600">N5</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim)"><span>Gérer des données</span><span style="color:var(--blue-pale);font-weight:600">N6</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim)"><span>Traiter des données</span><span style="color:var(--blue-pale);font-weight:600">N5</span></div>
+        </div>
       </div>
+
       <div class="pix-domain">
         <div class="pix-domain-name">Communication et collaboration</div>
-        <div class="pix-domain-lvl">Niveaux validés : à compléter / 16</div>
-        <div class="pix-bar"><div class="pix-fill" data-w="0"></div></div>
+        <div class="pix-domain-lvl">4 compétences</div>
+        <div class="pix-bar"><div class="pix-fill" data-w="75"></div></div>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim)"><span>Interagir</span><span style="color:var(--blue-pale);font-weight:600">N6</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim)"><span>Partager et publier</span><span style="color:var(--blue-pale);font-weight:600">N5</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim)"><span>Collaborer</span><span style="color:var(--blue-pale);font-weight:600">N5</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim)"><span>S'insérer dans le monde numérique</span><span style="color:var(--blue-pale);font-weight:600">N5</span></div>
+        </div>
       </div>
+
       <div class="pix-domain">
         <div class="pix-domain-name">Création de contenu</div>
-        <div class="pix-domain-lvl">Niveaux validés : à compléter / 16</div>
-        <div class="pix-bar"><div class="pix-fill" data-w="0"></div></div>
+        <div class="pix-domain-lvl">4 compétences</div>
+        <div class="pix-bar"><div class="pix-fill" data-w="79"></div></div>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim)"><span>Développer des documents textuels</span><span style="color:var(--blue-pale);font-weight:600">N6</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim)"><span>Développer des documents multimédia</span><span style="color:var(--blue-pale);font-weight:600">N4</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim)"><span>Adapter les documents à leur finalité</span><span style="color:var(--blue-pale);font-weight:600">N6</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim)"><span>Programmer</span><span style="color:var(--blue-pale);font-weight:600">N6</span></div>
+        </div>
       </div>
+
       <div class="pix-domain">
         <div class="pix-domain-name">Protection et sécurité</div>
-        <div class="pix-domain-lvl">Niveaux validés : à compléter / 16</div>
-        <div class="pix-bar"><div class="pix-fill" data-w="0"></div></div>
+        <div class="pix-domain-lvl">4 compétences</div>
+        <div class="pix-bar"><div class="pix-fill" data-w="75"></div></div>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim)"><span>Sécuriser l'environnement numérique</span><span style="color:var(--blue-pale);font-weight:600">N5</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim)"><span>Protéger les données personnelles</span><span style="color:var(--blue-pale);font-weight:600">N6</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim)"><span>Protéger la santé et l'environnement</span><span style="color:var(--blue-pale);font-weight:600">N5</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim)"><span>Faire preuve de responsabilité numérique</span><span style="color:var(--blue-pale);font-weight:600">N5</span></div>
+        </div>
       </div>
+
       <div class="pix-domain">
         <div class="pix-domain-name">Environnement numérique</div>
-        <div class="pix-domain-lvl">Niveaux validés : à compléter / 16</div>
-        <div class="pix-bar"><div class="pix-fill" data-w="0"></div></div>
+        <div class="pix-domain-lvl">2 compétences</div>
+        <div class="pix-bar"><div class="pix-fill" data-w="86"></div></div>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim)"><span>Résoudre des problèmes techniques</span><span style="color:var(--blue-pale);font-weight:600">N6</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim)"><span>Construire un environnement numérique</span><span style="color:var(--blue-pale);font-weight:600">N6</span></div>
+        </div>
       </div>
+
     </div>
   </div>
 </section>
@@ -1072,12 +1147,25 @@ footer strong{color:var(--blue-pale)}
         </p>
       </div>
       <div class="prev-card reveal d2">
-        <span class="prev-chip done">Pratique</span>
-        <h4 class="prev-card-title">Sécurité cobot et systèmes embarqués — Stage DVC</h4>
+        <span class="prev-chip done">Validé</span>
+        <h4 class="prev-card-title">Serious Game Prévention — Bloc 2</h4>
         <p class="prev-card-desc">
-          Application des normes de sécurité lors du stage : manipulation et programmation
-          du cobot Dobot MG400, gestion des fluides bi-composants sous pression (polyuréthane),
+          Participation au Serious Game de sensibilisation à la prévention et à la sécurité
+          au travail, organisé dans le cadre du cursus EPHEC en Bloc 2. Mise en situation
+          virtuelle interactive face à des risques industriels réels : risques électriques,
+          mécaniques, chimiques et organisationnels en environnement de travail.
+        </p>
+      </div>
+      <div class="prev-card reveal d3">
+        <span class="prev-chip done">Pratique</span>
+        <h4 class="prev-card-title">Sécurité industrielle et aspects VCA — Stage DVC</h4>
+        <p class="prev-card-desc">
+          Application des normes de sécurité lors du stage chez DVC s.a. : manipulation
+          et programmation du cobot Dobot MG400, gestion des fluides bi-composants (polyuréthane),
           câblage électronique et sécurité des drivers de puissance.
+          Sensibilisation à plusieurs aspects de la certification
+          <strong style="color:var(--text)">VCA</strong> (Veiligheid, gezondheid en milieu
+          Checklist Aannemers) appliqués dans le contexte industriel du stage.
         </p>
       </div>
     </div>
